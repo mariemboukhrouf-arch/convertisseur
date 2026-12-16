@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertisseur Multi-Unités &amp; Devises</title>
+    <link rel="stylesheet" href="Convertisseur.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Navigation principale">
+            <a href="../index.html" class="lien-retour">← Retour à l'accueil</a>
+        </nav>
+        <h1>Convertisseur Universel</h1>
+        <p>Conversion instantanée d'unités physiques et de devises</p>
+    </header>
+
+    <main>
+        <section class="carte-convertisseur" aria-labelledby="titre-convertisseur">
+            <h2 id="titre-convertisseur" class="visuellement-cache">Paramètres de conversion</h2>
+
+            <!-- Choix de la catégorie -->
+            <div class="champ-groupe">
+                <label for="categorie">Catégorie de conversion</label>
+                <select id="categorie" name="categorie">
+                    <option value="longueur">Longueur (m, km, cm, mile, pouce)</option>
+                    <option value="masse">Masse (kg, g, mg, tonne, livre)</option>
+                    <option value="temperature">Température (°C, °F, K)</option>
+                    <option value="devises">Devises (TND, EUR, USD, GBP)</option>
+                </select>
+            </div>
+
+            <!-- Valeur à convertir -->
+            <div class="champ-groupe">
+                <label for="valeur-entree">Valeur à convertir</label>
+                <input
+                    type="text"
+                    id="valeur-entree"
+                    name="valeur-entree"
+                    value="1"
+                    placeholder="Saisissez un nombre..."
+                    autocomplete="off"
+                >
+                <small id="message-erreur" class="message-erreur" aria-live="polite"></small>
+            </div>
+
+            <!-- Sélection des unités + bouton d'inversion -->
+            <div class="ligne-unites">
+                <div class="champ-groupe">
+                    <label for="unite-depart">Unité de départ</label>
+                    <select id="unite-depart" name="unite-depart"></select>
+                </div>
+
+                <button
+                    type="button"
+                    id="btn-inverser"
+                    class="btn-inverser"
+                    aria-label="Inverser les unités de départ et d'arrivée"
+                    title="Inverser les unités"
+                >
+                    ⇄
+                </button>
+
+                <div class="champ-groupe">
+                    <label for="unite-arrivee">Unité d'arrivée</label>
+                    <select id="unite-arrivee" name="unite-arrivee"></select>
+                </div>
+            </div>
+
+            <!-- Zone d'affichage du résultat -->
+            <div class="zone-resultat" aria-live="polite">
+                <p class="libelle-resultat">Résultat de la conversion :</p>
+                <p id="resultat-conversion" class="valeur-resultat">1 m = 0,001 km</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projet 4 — TP Programmation Web ESEN</p>
+    </footer>
+
+    <script src="Convertisseur.js"></script>
+</body>
+</html>
